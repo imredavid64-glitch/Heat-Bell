@@ -1,0 +1,100 @@
+{
+  "division": "Middle and High School",
+  "voiceRate": 0,
+  "fps": 30,
+  "padSeconds": 0.5,
+  "scenes": [
+    {
+      "id": "intro",
+      "shot": "home.png",
+      "pan": "zoom-in",
+      "caption": "Heat Bell",
+      "sub": "Will it be too hot for school today?",
+      "narration": "This is Heat Bell. Pick any school in the world, and it reads the hourly forecast and air quality, works out the heat stress children will really feel, and tells the school what to change."
+    },
+    {
+      "id": "replay",
+      "shot": "replay-top.png",
+      "pan": "down",
+      "caption": "Dhaka, April 2024",
+      "sub": "33 million students out of school, on one rule: 42 degrees",
+      "narration": "In April 2024, Bangladesh closed every school, about thirty three million students, on one rule: forty two degrees. Replayed on archived weather data, that rule never fired. But all five days were high risk for children outdoors."
+    },
+    {
+      "id": "focus",
+      "shot": "replay-focus.png",
+      "pan": "zoom-in",
+      "caption": "29 April 2024: Severe",
+      "sub": "Heat index and wet-bulb globe temperature, hour by hour",
+      "narration": "Heat Bell computes heat index and wet bulb globe temperature for every hour, so it sees the humid, sunny days that a single temperature misses. The alert is already in Bengali."
+    },
+    {
+      "id": "school",
+      "shot": "school-top.png",
+      "pan": "down",
+      "caption": "What to change today",
+      "sub": "Every action shows its numbers",
+      "narration": "Any school works, from a search or a saved list. For each PE lesson and recess it suggests a change, and every action says why, with the numbers. Here, PE has no safe slot, because air quality is one eighty one, against a limit of one fifty one."
+    },
+    {
+      "id": "whatif",
+      "shot": "school-actions.png",
+      "pan": "zoom-in",
+      "caption": "Try a time",
+      "sub": "Slide PE to another slot and watch the level change",
+      "narration": "Staff can slide a lesson to another time and see the level change, or ask for the best slot of the day."
+    },
+    {
+      "id": "bn",
+      "shot": "lang-bn.png",
+      "pan": "zoom-in",
+      "caption": "Six alert languages",
+      "sub": "Bengali, Hindi, Spanish, Tagalog, Swahili, English",
+      "narration": "Notices come in six languages, from fixed templates, so numbers and times are copied and never rewritten. They are machine drafts, and the app says so."
+    },
+    {
+      "id": "hi",
+      "shot": "lang-hi.png",
+      "pan": "down",
+      "caption": "Delhi, in Hindi",
+      "sub": "Print a notice for the noticeboard",
+      "narration": "Here is Delhi in Hindi. Every notice can be printed for the school noticeboard."
+    },
+    {
+      "id": "map",
+      "shot": "map.png",
+      "pan": "zoom-in",
+      "caption": "District map",
+      "sub": "Where to act first",
+      "narration": "A district office sees every school at once, coloured by today's risk, so it knows where to act first."
+    },
+    {
+      "id": "my",
+      "shot": "my.png",
+      "pan": "down",
+      "caption": "My schools",
+      "sub": "Five-day outlook and the calmest day, saved in your browser",
+      "narration": "Saved schools are ranked worst first, with a five day outlook and the calmest day for each. Everything is stored in the browser, with no account."
+    },
+    {
+      "id": "log",
+      "shot": "log.png",
+      "pan": "down",
+      "caption": "Heat log",
+      "sub": "What the school did, and what Heat Bell showed",
+      "narration": "And a heat log records what the school did on each hot day, ready to export for a district report."
+    },
+    {
+      "id": "outro",
+      "shot": "about.png",
+      "pan": "zoom-in",
+      "caption": "No AI model at runtime",
+      "sub": "Same inputs, same advice. 78 tests. Open source.",
+      "narration": "No AI model runs at runtime. The same inputs always give the same advice. Claude Code wrote most of the code under our direction, and seventy eight tests cover the physics and the replay. Thank you."
+    }
+  ],
+  "links": {
+    "live": "heat-bell.vercel.app",
+    "repo": "github.com/imredavid64-glitch/Heat-Bell"
+  }
+}

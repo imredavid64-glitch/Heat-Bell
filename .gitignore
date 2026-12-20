@@ -12,3 +12,7 @@ deploy.log
 .vercel
 
 .vercel
+
+# Remotion video
+video/out/
+video/public/audio/
