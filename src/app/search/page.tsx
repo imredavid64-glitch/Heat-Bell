@@ -17,19 +17,18 @@ export default async function Search({ searchParams }: { searchParams: Promise<S
   }
   return (
     <>
-      <h1>Results for “{q}”</h1>
+      <div className="sectionhead"><h1>Results for “{q}”</h1></div>
       <form className="search" action="/search" role="search">
         <input name="q" defaultValue={q} aria-label="Search a town or city" required minLength={2} />
         <button type="submit">Search</button>
       </form>
-      {failed && <p className="card">The place search is not answering right now. Try again in a minute.</p>}
-      {!failed && places.length === 0 && q.length >= 2 && <p className="card">No place found. Try the nearest larger town.</p>}
+      {failed && <p className="warn">The place search is not answering right now. Try again in a minute.</p>}
+      {!failed && places.length === 0 && q.length >= 2 && <p className="empty">No place found. Try the nearest larger town.</p>}
       <div className="grid">
         {places.map((p, i) => (
           <Link
             key={i}
-            className="card"
-            style={{ textDecoration: "none", color: "inherit" }}
+            className="card schoolcard"
             href={link("/check", {
               lat: p.latitude.toFixed(4),
               lon: p.longitude.toFixed(4),
@@ -39,7 +38,6 @@ export default async function Search({ searchParams }: { searchParams: Promise<S
             })}
           >
             <strong>{p.name}</strong>
-            <br />
             <span className="muted">{[p.admin1, p.country].filter(Boolean).join(", ")}</span>
           </Link>
         ))}
