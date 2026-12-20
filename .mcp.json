@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "langsearch": {
+      "type": "http",
+      "url": "https://mcp.langsearch.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${LANGSEARCH_API_KEY}"
+      }
+    }
+  }
+}
