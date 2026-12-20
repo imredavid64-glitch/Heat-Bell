@@ -8,3 +8,7 @@ coverage/
 next-env.d.ts
 build.log
 start.log
+deploy.log
+.vercel
+
+.vercel

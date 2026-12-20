@@ -35,6 +35,8 @@ npx vitest run     # 42 tests
 npx tsc --noEmit
 ```
 
+Live: https://heat-bell.vercel.app
+
 No API keys needed. Data: Open-Meteo (forecast, archive, air quality, geocoding).
 
 ## Layout
