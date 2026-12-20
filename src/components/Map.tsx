@@ -15,7 +15,7 @@ export interface Pin {
   headline: string;
 }
 
-const COLORS = ["#2e7d32", "#f9a825", "#ef6c00", "#c62828", "#6a1b9a"];
+const FALLBACK = ["#2e7d32", "#f9a825", "#ef6c00", "#c62828", "#6a1b9a"];
 
 export default function Map({ pins }: { pins: Pin[] }) {
   const el = useRef<HTMLDivElement>(null);
@@ -28,9 +28,11 @@ export default function Map({ pins }: { pins: Pin[] }) {
       attribution: "&copy; OpenStreetMap contributors",
     }).addTo(map);
 
+    const css = getComputedStyle(document.documentElement);
+    const colorFor = (n: number) => css.getPropertyValue(`--l${n}`).trim() || FALLBACK[n];
     const bounds: L.LatLngTuple[] = [];
     for (const p of pins) {
-      const color = p.level == null ? "#888" : COLORS[p.level];
+      const color = p.level == null ? "#888" : colorFor(p.level);
       const m = L.circleMarker([p.lat, p.lon], { radius: 11, color: "#fff", weight: 2, fillColor: color, fillOpacity: 0.95 }).addTo(map);
       const box = document.createElement("div");
       const title = document.createElement("strong");

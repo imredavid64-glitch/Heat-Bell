@@ -5,6 +5,7 @@ import air from "@/data/fixtures/dhaka-2024-04-aq.json";
 import weather from "@/data/fixtures/dhaka-2024-04-weather.json";
 import { parseHourly, type AirResponse, type WeatherResponse } from "@/lib/data/openmeteo";
 import { langParam, link, one, type SP } from "@/lib/query";
+import { specFromSeed } from "@/lib/schoolSpec";
 import { plansFromPoints } from "@/lib/service";
 
 export const metadata = { title: "Replay: Bangladesh, April 2024" };
@@ -68,9 +69,8 @@ export default async function Replay({ searchParams }: { searchParams: Promise<S
       </p>
 
       <SchoolView
-        school={school}
-        countryCode={school.countryCode}
-        place="Dhaka (archived data)"
+        archived
+        spec={{ ...specFromSeed(school), place: "Dhaka (archived data)" }}
         days={days}
         day={day}
         lang={lang}

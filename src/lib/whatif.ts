@@ -1,6 +1,9 @@
 import { fromMin, toMin } from "@/lib/heat/recommend";
 import type { HourAssessment, RiskLevel } from "@/lib/heat/types";
 
+/** The few fields a slot check needs; small enough to send to the browser. */
+export type SlotHour = Pick<HourAssessment, "hour" | "level" | "wbgtSunC" | "aqi">;
+
 export interface SlotResult {
   start: string;
   end: string;
@@ -15,12 +18,12 @@ export interface SlotResult {
 }
 
 /** Hours that a slot from start to end (minutes since midnight) touches. */
-function hoursIn(hours: HourAssessment[], startMin: number, endMin: number): HourAssessment[] {
+function hoursIn(hours: SlotHour[], startMin: number, endMin: number): SlotHour[] {
   return hours.filter((h) => h.hour * 60 < endMin && (h.hour + 1) * 60 > startMin);
 }
 
 /** What happens if the class goes outside from `start` for `minutes` minutes. */
-export function assessSlot(hours: HourAssessment[], start: string, minutes: number): SlotResult {
+export function assessSlot(hours: SlotHour[], start: string, minutes: number): SlotResult {
   const s = toMin(start);
   const e = Math.min(s + Math.max(5, minutes), 24 * 60);
   const hit = hoursIn(hours, s, e);
@@ -40,7 +43,7 @@ export function assessSlot(hours: HourAssessment[], start: string, minutes: numb
  * The best same-length slot between `from` and `to` (the school day), on a 30 minute grid:
  * lowest risk first, then lowest outdoor WBGT, then earliest. Null when no slot fits.
  */
-export function bestSlot(hours: HourAssessment[], from: string, to: string, minutes: number): SlotResult | null {
+export function bestSlot(hours: SlotHour[], from: string, to: string, minutes: number): SlotResult | null {
   const lo = toMin(from);
   const hi = toMin(to);
   const len = Math.max(5, minutes);

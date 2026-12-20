@@ -3,6 +3,7 @@ import { findSeed } from "@/data/schools";
 import { SchoolView } from "@/components/SchoolView";
 import { fetchForecast } from "@/lib/data/openmeteo";
 import { langParam, link, one, type SP } from "@/lib/query";
+import { specFromSeed } from "@/lib/schoolSpec";
 import { plansFromPoints } from "@/lib/service";
 
 export default async function SchoolPage({
@@ -14,22 +15,26 @@ export default async function SchoolPage({
 }) {
   const { id } = await params;
   const sp = await searchParams;
-  const school = findSeed(id);
-  if (!school) notFound();
+  const seed = findSeed(id);
+  if (!seed) notFound();
+  const spec = specFromSeed(seed);
 
   let days;
   try {
-    days = plansFromPoints(school, await fetchForecast(school.lat, school.lon, 5), school.countryCode);
+    days = plansFromPoints(spec.profile, await fetchForecast(spec.lat, spec.lon, 5), spec.cc);
   } catch {
-    return <p className="card">The forecast service is not answering right now. Try again in a minute.</p>;
+    return (
+      <section className="card">
+        <h1>{spec.name}</h1>
+        <p>The forecast service is not answering right now. Try again in a minute.</p>
+      </section>
+    );
   }
-  const lang = langParam(sp.lang, school.lang);
+  const lang = langParam(sp.lang, seed.lang);
   const day = one(sp.day) ?? days[0]?.date ?? "";
   return (
     <SchoolView
-      school={school}
-      countryCode={school.countryCode}
-      place={school.city}
+      spec={spec}
       days={days}
       day={day}
       lang={lang}
