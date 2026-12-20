@@ -33,38 +33,51 @@ export default async function MapPage() {
 
   return (
     <>
-      <h1>Today across the demo districts</h1>
-      <p className="muted">
-        Each dot is a demo school, coloured by today&rsquo;s highest risk level during its school day. This is the view a district office would use to
-        decide where to act first.
-      </p>
-      <MapLoader pins={pins} />
-      <h2>Most at risk first</h2>
-      <div className="tablewrap">
-        <table>
-          <thead>
-            <tr>
-              <th>School</th>
-              <th>Level</th>
-              <th>Advice</th>
-            </tr>
-          </thead>
-          <tbody>
-            {ranked.map((p) => (
-              <tr key={p.id}>
-                <td>
-                  <Link href={`/s/${p.id}`}>{p.city}</Link> <span className="muted">{p.name}</span>
-                </td>
-                <td>
-                  <LevelPill level={p.level as 0 | 1 | 2 | 3 | 4} />
-                </td>
-                <td>{p.headline}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+      <div className="sectionhead">
+        <div>
+          <h1 style={{ marginBottom: ".2rem" }}>Today across the demo districts</h1>
+          <p className="muted" style={{ margin: 0 }}>
+            Each dot is a demo school, coloured by today&rsquo;s highest risk level during its school day. This is the view a district office would use to decide
+            where to act first.
+          </p>
+        </div>
       </div>
-      {ranked.length < pins.length && <p className="muted">{pins.length - ranked.length} school(s) have no forecast right now.</p>}
+      <section className="card" aria-labelledby="map">
+        <h2 id="map" style={{ marginTop: 0 }}>
+          Risk map
+        </h2>
+        <MapLoader pins={pins} />
+      </section>
+      <section className="card" aria-labelledby="ranked">
+        <h2 id="ranked" style={{ marginTop: 0 }}>
+          Most at risk first
+        </h2>
+        <div className="tablewrap">
+          <table>
+            <thead>
+              <tr>
+                <th>School</th>
+                <th>Level</th>
+                <th>Advice</th>
+              </tr>
+            </thead>
+            <tbody>
+              {ranked.map((p) => (
+                <tr key={p.id}>
+                  <td>
+                    <Link href={`/s/${p.id}`}>{p.city}</Link> <span className="muted">{p.name}</span>
+                  </td>
+                  <td>
+                    <LevelPill level={p.level as 0 | 1 | 2 | 3 | 4} />
+                  </td>
+                  <td>{p.headline}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        {ranked.length < pins.length && <p className="muted">{pins.length - ranked.length} school(s) have no forecast right now.</p>}
+      </section>
     </>
   );
 }
