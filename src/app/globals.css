@@ -250,4 +250,9 @@ ul.checks input:checked + span { color: var(--muted); text-decoration: line-thro
   body { background: #fff !important; color: #000; }
   .card, .banner, .tile { border-color: #999; box-shadow: none; background: #fff; }
   .hero { color: #000; background: #fff; box-shadow: none; }
+  .planner th, .planner td { vertical-align: top; text-align: left; }
+  .planner tbody th { white-space: nowrap; }
+  .planner { break-inside: avoid; }
+  .planner table { font-size: .8rem; }
+  @page { margin: 12mm; }
 }

@@ -201,6 +201,13 @@ export function pageHref(spec: SchoolSpec, extra: Record<string, string | undefi
   return s ? `${path}?${s}` : path;
 }
 
+/** The printable weekly planner for this school. */
+export function weekHref(spec: SchoolSpec, lang?: string): string {
+  const q = spec.seedId ? new URLSearchParams({ school: spec.seedId }) : specParams(spec);
+  if (lang) q.set("lang", lang);
+  return `/week?${q.toString()}`;
+}
+
 /** Query string for /api/forecast. */
 export function apiQuery(spec: SchoolSpec): string {
   return spec.seedId ? `school=${encodeURIComponent(spec.seedId)}` : specParams(spec).toString();

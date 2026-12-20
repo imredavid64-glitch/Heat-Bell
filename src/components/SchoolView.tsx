@@ -12,7 +12,7 @@ import { LANGS, LANG_NAMES, alertToText, renderAlert, type Lang } from "@/lib/i1
 import { getPack } from "@/lib/heat/rules";
 import { toMin } from "@/lib/heat/recommend";
 import { LEVEL_NAMES } from "@/lib/heat/types";
-import { specId, specParams, type SchoolSpec } from "@/lib/schoolSpec";
+import { specId, specParams, weekHref, type SchoolSpec } from "@/lib/schoolSpec";
 import type { DayResult } from "@/lib/service";
 
 export { LevelPill };
@@ -68,6 +68,9 @@ export function SchoolView({ spec, days, day, lang, href, archived }: Props) {
             </Link>
             <Link className="btn ghost small" href={`/log?school=${encodeURIComponent(school.name)}&date=${plan.date}&level=${plan.peakLevel}`}>
               Log this day
+            </Link>
+            <Link className="btn ghost small" href={weekHref(spec, lang)}>
+              Week planner
             </Link>
           </div>
         )}

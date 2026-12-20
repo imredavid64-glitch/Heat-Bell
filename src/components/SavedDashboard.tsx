@@ -9,7 +9,7 @@ import { LANGS, LANG_NAMES, isLang } from "@/lib/i18n/alerts";
 import { LEVEL_NAMES } from "@/lib/heat/types";
 import { coversToday, formatAge, isStale, parseSnapshot, snapshotKey } from "@/lib/offline";
 import { outlook, summarizeFleet, weekdayShort } from "@/lib/outlook";
-import { apiQuery, pageHref, type SavedSchool } from "@/lib/schoolSpec";
+import { apiQuery, pageHref, weekHref, type SavedSchool } from "@/lib/schoolSpec";
 import { notifiedKey, readFlag, readText, useHydrated, usePrefs, useSaved, writeFlag, writeText } from "@/lib/store";
 
 interface DayLite {
@@ -222,6 +222,9 @@ export function SavedDashboard() {
                   </div>
                 </Link>
                 {st?.status === "ok" && <WeekStrip days={st.days} />}
+                <p className="small" style={{ margin: ".4rem 0 0" }}>
+                  <Link href={weekHref(s)}>Printable week plan</Link>
+                </p>
                 {st?.status === "ok" && <Freshness at={st.at} cached={st.cached} now={now} firstDay={st.days[0]?.date} />}
                 <button type="button" className="btn ghost small" style={{ marginTop: ".5rem" }} onClick={() => remove(s.id)} aria-label={`Remove ${s.name}`}>
                   Remove
