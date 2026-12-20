@@ -73,4 +73,4 @@ Next.js, React, TypeScript, Vercel, Open-Meteo, Leaflet, OpenStreetMap, Vitest, 
 
 ## Video demo (2 to 3 minutes)
 
-Not recorded yet. First sentence must state the division. See `docs/DEMO_SCRIPT.md`.
+Rendered: `video/out/heat-bell-demo.mp4` (2:07, 1080p). Narration states the division first. Upload it to YouTube or Vimeo and paste the link here and on Devpost. Rebuild with `cd video && npm run narrate && npm run ambient && npm run render`. See `docs/DEMO_SCRIPT.md`.
