@@ -23,6 +23,10 @@ Heat Bell takes any school in the world (search a town, or open one of the demo 
 - **Local-language notices:** English, Bengali, Hindi, Spanish, Tagalog and Swahili, built from fixed templates so times and numbers are copied, never re-written. There is a printable version for the noticeboard.
 - **District risk map:** every demo school coloured by today's level, ranked most at risk first.
 - **Historical replay:** the Dhaka heatwave of April 2024 from archived data. All five days are at least High risk, yet the single 42 °C rule never fires on our data (peak about 40.4 °C). Heat Bell warns on every one.
+- **What-if timing:** slide a lesson to another slot and watch the level change, or ask for the best slot of the day.
+- **Printable week plan:** five days of outdoor slots at their best in-school time, plus a notice to send home in the chosen language.
+- **My schools and heat log:** saved in the browser with no account, ranked worst first with a five-day outlook; a log of what the school did on each hot day, exportable as CSV.
+- **Works offline:** installable as a PWA; the last forecast per school is kept on the device and shown, clearly marked as saved, when there is no signal.
 - **JSON API:** `/api/forecast?school=dhaka-mirpur` or `?lat=..&lon=..&cc=BD`.
 
 ## How we built it
