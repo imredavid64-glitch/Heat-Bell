@@ -26,7 +26,9 @@ Built for Cosmo Hacks 2026 (theme: Tech for Student & Community Life).
 - Replay of the Bangladesh heatwave of April 2024 from archived data, showing days where the single 42 °C rule stays silent but Heat Bell warns.
 - **Build a school day** (/build): set location, hours, cooling and your own outdoor periods; the result has a shareable link, no account.
 - **What-if timing**: slide PE or recess to another slot and see the level change, or get the best slot of the day.
-- **My schools** (/my): saved in your browser (localStorage), sorted by today's risk, optional browser alerts, export/import as JSON.
+- **My schools** (/my): saved in your browser (localStorage), sorted by today's risk, with a fleet summary, a 5-day risk strip and a calmest-day hint per school, optional browser alerts, export/import as JSON.
+- **Heat log** (/log): write down what the school did on a hot day (PE moved, recess indoors, closure) with the level shown at the time; CSV export with spreadsheet-formula protection, JSON backup and restore. Browser only, no student data.
+- **Language memory**: the alert language you pick is remembered and used on every school page.
 - **Daily checklist** per school, remembered per day in the browser.
 - **Heat illness guide** (/guide) with NHS and CDC/NIOSH sources.
 - Fire theme with light, dark and system modes; installable as a PWA.
@@ -37,7 +39,7 @@ Built for Cosmo Hacks 2026 (theme: Tech for Student & Community Life).
 ```
 npm install
 npm run dev        # http://localhost:3000
-npx vitest run     # 64 tests
+npx vitest run     # 78 tests
 npx tsc --noEmit
 ```
 

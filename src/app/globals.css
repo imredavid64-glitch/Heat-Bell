@@ -216,6 +216,10 @@ th { color: var(--muted); font-size: .78rem; text-transform: uppercase; letter-s
   :root:not([data-theme="light"]) .map .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(.85) contrast(.9); }
 }
 :root[data-theme="dark"] .map .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(.85) contrast(.9); }
+.week { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: .25rem; padding: 0; margin: 0; }
+.week li { border-radius: .5rem; padding: .25rem .1rem; text-align: center; font-size: .72rem; line-height: 1.2; }
+.week li span { display: block; opacity: .9; }
+.week li b { text-transform: uppercase; letter-spacing: .03em; }
 .notice { white-space: pre-wrap; font-family: inherit; background: var(--card2); border: 1px dashed var(--line); border-radius: .7rem; padding: .8rem 1rem; margin: .5rem 0; }
 
 /* tools: what-if, checklist, share */

@@ -12,6 +12,6 @@ Record the screen at the live URL. Say your division FIRST or the entry is prize
 | 1:40 | Language switcher: Bengali, then Hindi | "Notices come in six languages from fixed templates, so numbers and times are copied, never re-written. They are machine drafts, and we say so in the app." |
 | 1:55 | Print button | "And a printable notice for the noticeboard." |
 | 2:05 | Map page | "A district office sees every school at once, ranked most at risk first." |
-| 2:20 | About page / GitHub | "No AI model runs at runtime: the same inputs always give the same advice. Claude Code wrote most of the code under our direction, and 64 tests cover the physics and the replay. Thank you." |
+| 2:20 | About page / GitHub | "No AI model runs at runtime: the same inputs always give the same advice. Claude Code wrote most of the code under our direction, and 78 tests cover the physics and the replay. Thank you." |
 
 Check before recording: warm the pages first (first load of a school can take about 10 s), pick a day that shows a non-trivial result.

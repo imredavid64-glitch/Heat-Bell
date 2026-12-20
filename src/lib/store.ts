@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useMemo, useSyncExternalStore } from "react";
+import { addEntry, removeEntry, sanitizeLog, type NewEntry } from "@/lib/heatlog";
 import {
   addSaved,
   checklistKey,
@@ -125,6 +126,27 @@ export function usePrefs() {
     write(PREFS, JSON.stringify(next));
   }, []);
   return { prefs, set };
+}
+
+const LOG = "hb:log";
+
+/** The heat incident and decision log. */
+export function useLog() {
+  const raw = useRaw(LOG);
+  const log = useMemo(() => sanitizeLog(parseJson(raw)), [raw]);
+  const add = useCallback((e: NewEntry): boolean => {
+    const cur = sanitizeLog(parseJson(read(LOG)));
+    const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    const next = addEntry(cur, e, Date.now(), id);
+    return next !== cur && write(LOG, JSON.stringify(next));
+  }, []);
+  const remove = useCallback((id: string) => write(LOG, JSON.stringify(removeEntry(sanitizeLog(parseJson(read(LOG))), id))), []);
+  const replaceAll = useCallback((value: unknown): number => {
+    const clean = sanitizeLog(value);
+    write(LOG, JSON.stringify(clean));
+    return clean.length;
+  }, []);
+  return { log, add, remove, replaceAll };
 }
 
 /** Ticked checklist items for one school and day. */

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Checklist } from "@/components/Checklist";
+import { LangMemory } from "@/components/LangMemory";
 import { LevelPill, cap } from "@/components/LevelPill";
 import { PrintButton } from "@/components/PrintButton";
 import { SaveButton } from "@/components/SaveButton";
@@ -50,6 +51,7 @@ export function SchoolView({ spec, days, day, lang, href, archived }: Props) {
   return (
     <>
       {!archived && <TrackView spec={spec} />}
+      {!archived && <LangMemory lang={lang} />}
       <div className="sectionhead">
         <div>
           <h1 style={{ marginBottom: ".2rem" }}>{school.name}</h1>
@@ -63,6 +65,9 @@ export function SchoolView({ spec, days, day, lang, href, archived }: Props) {
             <SaveButton spec={spec} />
             <Link className="btn ghost small" href={`/build?${specParams(spec).toString()}`}>
               Edit school day
+            </Link>
+            <Link className="btn ghost small" href={`/log?school=${encodeURIComponent(school.name)}&date=${plan.date}&level=${plan.peakLevel}`}>
+              Log this day
             </Link>
           </div>
         )}

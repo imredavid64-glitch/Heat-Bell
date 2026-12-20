@@ -40,6 +40,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Link href="/">Schools</Link>
               <Link href="/my">My schools</Link>
               <Link href="/build">Build</Link>
+              <Link href="/log">Log</Link>
               <Link href="/map">District map</Link>
               <Link href="/replay">Replay</Link>
               <Link href="/guide">Guide</Link>
