@@ -89,7 +89,7 @@
       "shot": "about.png",
       "pan": "zoom-in",
       "caption": "No AI model at runtime",
-      "sub": "Same inputs, same advice. 78 tests. Open source.",
+      "sub": "Same inputs, same advice. 107 tests. Open source.",
       "narration": "No AI model runs at runtime. The same inputs always give the same advice. Claude Code wrote most of the code under our direction, and one hundred and seven tests cover the physics and the replay. Thank you."
     }
   ],
