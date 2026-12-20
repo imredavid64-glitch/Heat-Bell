@@ -1,0 +1,66 @@
+# Heat Bell
+
+**Will it be too hot, or the air too dirty, for school today? And what should the school change?**
+
+Heat Bell takes any school in the world, reads the hourly forecast and air quality, computes the heat stress children
+will actually feel, and turns it into concrete school-day actions: move PE earlier, keep recess indoors, shorten the
+day, or consider closing. Notices are written in the families' language, and every action shows the numbers behind it.
+
+Built for Cosmo Hacks 2026 (theme: Tech for Student & Community Life).
+
+## Why
+
+- UNICEF counted at least 242 million students whose schooling was disrupted by climate extremes in 2024 (UNICEF, Jan 2025).
+- In April 2024 Bangladesh closed schools nationwide, about 33 million students, on a rule keyed to one air temperature (42 °C).
+  Hot, humid, sunny days below that number are still dangerous outdoors, and closure is a blunt tool when a schedule change would do.
+- Wet-bulb globe temperature (WBGT) is the standard for managing sport in heat, but most schools have no tool for it.
+
+## Features
+
+- Search any town (geocoded) or open a demo school. Five-day outlook, one tab per day.
+- Heat index, estimated shade and sun WBGT, and AQI for every hour, mapped to levels 0 to 4.
+- Actions per outdoor period with a `why` that quotes the numbers.
+- Notices in English, Bengali, Hindi, Spanish, Tagalog and Swahili, from fixed templates (numbers and times are copied, never rewritten).
+- Printable notice for the noticeboard.
+- District risk map of the demo schools.
+- Replay of the Bangladesh heatwave of April 2024 from archived data, showing days where the single 42 °C rule stays silent but Heat Bell warns.
+- JSON endpoint: `/api/forecast?school=dhaka-mirpur` or `?lat=..&lon=..&cc=BD`.
+
+## Run it
+
+```
+npm install
+npm run dev        # http://localhost:3000
+npx vitest run     # 42 tests
+npx tsc --noEmit
+```
+
+No API keys needed. Data: Open-Meteo (forecast, archive, air quality, geocoding).
+
+## Layout
+
+- `src/lib/heat/`: pure, tested core (physics, risk levels, recommendations, rule packs with sourced thresholds).
+- `src/lib/data/openmeteo.ts`: the only network code.
+- `src/lib/i18n/alerts.ts`: template-based notices.
+- `src/app/`: Next.js App Router pages.
+- `tests/`: Vitest, including a replay test on real archived Dhaka data.
+
+## Design rules
+
+- Thresholds are sourced data in rule packs. No language model ever chooses a number, and no model is in the runtime path.
+- Every action carries a `why` string quoting the inputs, so staff can check the reasoning.
+- Colour is never the only signal: levels also have text labels.
+
+## Known gaps (honest list)
+
+- The sun adjustment to WBGT is our own heuristic (up to +3 °C, damped by wind), not from a paper. Outdoor WBGT is labelled an estimate. Replacing it with the Liljegren model is the next scientific step.
+- Thresholds come from adult occupational and sport-medicine guidance; there is no child-specific source yet.
+- Non-English templates are machine drafts and have not been reviewed by native speakers.
+- Demo schools use district-centre coordinates and assumed timetables; searched places use an assumed school day.
+- The 42 °C Bangladesh figure is shown as a reference from press reports, not a verified official rule.
+- Forecast and reanalysis values can be a degree or two off station readings.
+
+## Credits
+
+Weather and air quality by [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0, non-commercial). Map tiles © OpenStreetMap contributors.
+See `AI_USE.md` for how AI was used.

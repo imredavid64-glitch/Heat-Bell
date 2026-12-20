@@ -7,7 +7,7 @@ import { assessHours } from "@/lib/heat/risk";
 import { getPack } from "@/lib/heat/rules";
 import { SCHOOL } from "./helpers";
 
-const load = (f: string) => JSON.parse(readFileSync(join(__dirname, "fixtures", f), "utf8"));
+const load = (f: string) => JSON.parse(readFileSync(join(__dirname, "..", "src", "data", "fixtures", f), "utf8"));
 const points = parseHourly(load("dhaka-2024-04-weather.json"), load("dhaka-2024-04-aq.json"));
 
 describe("Open-Meteo parsing (real Dhaka, 26-30 Apr 2024)", () => {
