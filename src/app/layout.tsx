@@ -56,7 +56,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div className="wrap">
             <p>
               Heat Bell gives <strong>estimates</strong> to support a decision by a teacher or head. It is not medical advice and it
-              does not replace local authority rules. Estimated WBGT uses a documented simplified model; see{" "}
+              does not replace local authority rules. WBGT is modelled from forecast data (Liljegren 2008); see{" "}
               <Link href="/about">How it works</Link>. Saved schools, recent views and checklists stay in this browser only.
             </p>
             <p>

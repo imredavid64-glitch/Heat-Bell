@@ -11,7 +11,7 @@ export default function About() {
       <h2>The pipeline</h2>
       <ol>
         <li>Pull the hourly forecast (temperature, humidity, wind, sunshine) and air quality for the school&rsquo;s location from Open-Meteo.</li>
-        <li>For every hour compute the heat index, an estimated wet-bulb globe temperature (WBGT) in shade and in sun, and the US AQI.</li>
+        <li>For every hour compute the heat index, the wet-bulb globe temperature (WBGT) in shade (indoors) and in sun (outdoors), and the US AQI.</li>
         <li>Map each number to a risk level from 0 (low) to 4 (extreme) using published thresholds.</li>
         <li>
           Compare the school&rsquo;s own timetable with the hourly levels. Suggest a concrete change for each outdoor period: move it to the nearest cooler
@@ -24,10 +24,12 @@ export default function About() {
       <ul>
         <li>Heat index: the US National Weather Service Rothfusz regression, with its low- and high-humidity adjustments.</li>
         <li>Wet-bulb temperature: solved from the psychrometer equation (Magnus saturation vapour pressure), sea-level pressure.</li>
-        <li>Shade WBGT = 0.7 × wet bulb + 0.3 × air temperature.</li>
+        <li>Shade WBGT, used for indoor classrooms, = 0.7 × wet bulb + 0.3 × air temperature.</li>
         <li>
-          Sun WBGT = shade WBGT + up to 3 °C scaled by sunshine and reduced by wind. <strong>This sun term is our own heuristic, not taken from a paper.</strong>{" "}
-          It is why outdoor figures are labelled estimates. Replacing it with the Liljegren model is planned.
+          Outdoor WBGT in the sun uses the <strong>Liljegren et al. (2008)</strong> model: the natural wet bulb and a black globe are each solved from their energy balance
+          (radiation, convection, evaporation) and combined as 0.7 × natural wet bulb + 0.2 × globe + 0.1 × air temperature. Inputs are temperature, humidity, forecast
+          shortwave radiation, the sun position for the school location and hour, the direct-beam share of that radiation (Erbs et al. 1982) and 10 m wind brought down to 2 m.
+          Our TypeScript port is tested against the ECMWF thermofeel implementation. If a point has no sun position or the solver fails, a simpler labelled heuristic is used instead.
         </li>
         <li>
           Default WBGT bands {DEFAULT_PACK.wbgtBandsC.map((c) => c.toFixed(1)).join(" / ")} °C, heat index bands{" "}

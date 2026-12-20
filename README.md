@@ -63,7 +63,7 @@ No API keys needed. Data: Open-Meteo (forecast, archive, air quality, geocoding)
 
 ## Known gaps (honest list)
 
-- The sun adjustment to WBGT is our own heuristic (up to +3 °C, damped by wind), not from a paper. Outdoor WBGT is labelled an estimate. Replacing it with the Liljegren model is the next scientific step.
+- Outdoor WBGT uses the Liljegren (2008) model fed by hourly forecast radiation, not a measured globe. Open-Meteo gives hourly mean radiation and 10 m wind, so the direct-beam share and the 2 m wind are derived (Erbs et al. 1982; Pasquill-Gifford power law). Values are labelled modelled, not measured. A simpler heuristic runs only when the solver cannot.
 - Thresholds come from adult occupational and sport-medicine guidance; there is no child-specific source yet.
 - Non-English templates are machine drafts and have not been reviewed by native speakers.
 - Demo schools use district-centre coordinates and assumed timetables; searched places use an assumed school day.

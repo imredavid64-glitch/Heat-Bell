@@ -1,3 +1,4 @@
+import { wbgtLiljegren, windAt2m } from "./liljegren";
 import { heatIndexC, wbgtShadeC, wbgtSunC } from "./physics";
 import type { RulePack } from "./rules/types";
 import type { Driver, HourAssessment, HourlyPoint, RiskLevel } from "./types";
@@ -26,10 +27,29 @@ export function hourOf(time: string): number {
   return Number(time.slice(11, 13));
 }
 
+/**
+ * Outdoor WBGT in the sun. Liljegren (2008) when the hour has solar geometry; the simplified
+ * heuristic only when it does not (hand-built points) or the iteration fails to converge.
+ */
+export function sunWbgt(p: HourlyPoint): number {
+  if (p.cosZenith !== undefined && p.directFraction !== undefined) {
+    const v = wbgtLiljegren({
+      tempC: p.tempC,
+      rh: p.rh,
+      wind2mMs: windAt2m(p.windMs, p.cosZenith, p.solarWm2),
+      solarWm2: p.solarWm2,
+      directFraction: p.directFraction,
+      cosZenith: p.cosZenith,
+    });
+    if (Number.isFinite(v)) return v;
+  }
+  return wbgtSunC(p.tempC, p.rh, p.solarWm2, p.windMs);
+}
+
 export function assessHour(p: HourlyPoint, pack: RulePack): HourAssessment {
   const hi = heatIndexC(p.tempC, p.rh);
   const shade = wbgtShadeC(p.tempC, p.rh);
-  const sun = wbgtSunC(p.tempC, p.rh, p.solarWm2, p.windMs);
+  const sun = sunWbgt(p);
   const aqi = p.aqi ?? null;
 
   const wbgtD = driver("wbgt", sun, "°C", pack.wbgtBandsC);

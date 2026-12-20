@@ -1,3 +1,4 @@
+import { cosZenith, directFraction, localToUtcMs } from "@/lib/heat/solar";
 import type { HourlyPoint } from "@/lib/heat/types";
 
 // Open-Meteo is free for non-commercial use; attribution (CC BY 4.0) is shown in the footer.
@@ -9,6 +10,8 @@ const GEOCODE = "https://geocoding-api.open-meteo.com/v1/search";
 const WEATHER_VARS = "temperature_2m,relative_humidity_2m,wind_speed_10m,shortwave_radiation";
 
 export interface WeatherResponse {
+  latitude?: number;
+  longitude?: number;
   utc_offset_seconds?: number;
   timezone?: string;
   hourly: {
@@ -27,25 +30,37 @@ export interface AirResponse {
 /**
  * Join a weather response and an optional air-quality response on their local timestamps.
  * Hours with a missing core weather value are dropped rather than guessed.
+ * When the response carries its coordinates and UTC offset, each hour also gets the solar
+ * geometry the Liljegren WBGT needs. Open-Meteo radiation is the mean of the preceding hour,
+ * so the sun is placed at the middle of that hour.
  */
 export function parseHourly(weather: WeatherResponse, air?: AirResponse | null): HourlyPoint[] {
   const aqiByTime = new Map<string, number | null>();
   if (air) air.hourly.time.forEach((t, i) => aqiByTime.set(t, air.hourly.us_aqi[i] ?? null));
 
   const h = weather.hourly;
+  const { latitude, longitude, utc_offset_seconds: offset } = weather;
+  const located = latitude != null && longitude != null && offset != null;
   const out: HourlyPoint[] = [];
   h.time.forEach((time, i) => {
     const tempC = h.temperature_2m[i];
     const rh = h.relative_humidity_2m[i];
     if (tempC == null || rh == null) return;
-    out.push({
+    const solarWm2 = h.shortwave_radiation[i] ?? 0;
+    const point: HourlyPoint = {
       time,
       tempC,
       rh,
       windMs: h.wind_speed_10m[i] ?? 0,
-      solarWm2: h.shortwave_radiation[i] ?? 0,
+      solarWm2,
       aqi: aqiByTime.get(time) ?? null,
-    });
+    };
+    if (located) {
+      const utc = localToUtcMs(time, offset) - 30 * 60_000;
+      point.cosZenith = cosZenith(latitude, longitude, utc);
+      point.directFraction = directFraction(solarWm2, point.cosZenith, utc);
+    }
+    out.push(point);
   });
   return out;
 }

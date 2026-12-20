@@ -35,7 +35,7 @@ MVP (must be solid by Jan 5):
 6. **District map**: every registered school coloured by tomorrow's peak risk, filter by country/district, "which schools should be told first".
 7. **Replay mode**: choose a real past heatwave day (Dhaka 28 Apr 2024, Manila Apr 2024, Nairobi, Delhi) from the Open-Meteo archive and see what Heat Bell would have said, next to what actually happened (the "42 C rule" vs hour-by-hour).
 
-Stretch (only after MVP is demoable): Telegram bot (subscribe to a school, daily 18:00 alert), WhatsApp via Twilio sandbox, Liljegren-style WBGT instead of the heuristic sun term, OSM school import via Overpass, per-country rule packs (ministry thresholds), SMS for feature phones, offline-friendly PWA, accuracy backtest vs. station data.
+Stretch (only after MVP is demoable): Telegram bot (subscribe to a school, daily 18:00 alert), WhatsApp via Twilio sandbox, OSM school import via Overpass, per-country rule packs (ministry thresholds), SMS for feature phones, offline-friendly PWA, accuracy backtest vs. station data.
 
 Not doing: indoor sensors, accounts/auth, payments, a native app.
 

@@ -27,14 +27,14 @@ Heat Bell takes any school in the world (search a town, or open one of the demo 
 
 ## How we built it
 
-Next.js 16 (App Router) with React 19 and TypeScript. All the logic lives in a pure, tested core (`src/lib/heat`); the only network code is one Open-Meteo client. The heat index uses the NWS Rothfusz regression, wet-bulb temperature is solved from the psychrometer equation, and shade WBGT is 0.7 x wet bulb + 0.3 x air temperature. Thresholds are data files with their sources, grouped into country packs. Vitest covers 78 tests, including a replay test on real archived Dhaka weather and air quality. The map is Leaflet on OpenStreetMap tiles. Deployed on Vercel.
+Next.js 16 (App Router) with React 19 and TypeScript. All the logic lives in a pure, tested core (`src/lib/heat`); the only network code is one Open-Meteo client. The heat index uses the NWS Rothfusz regression, wet-bulb temperature is solved from the psychrometer equation, shade (indoor) WBGT is 0.7 x wet bulb + 0.3 x air temperature, and outdoor WBGT is a TypeScript port of the Liljegren model tested against ECMWF thermofeel. Thresholds are data files with their sources, grouped into country packs. Vitest covers 78 tests, including a replay test on real archived Dhaka weather and air quality. The map is Leaflet on OpenStreetMap tiles. Deployed on Vercel.
 
 **Design rule:** no language model is in the runtime path. Advice comes from plain functions and notices from fixed templates, so the same input always gives the same output and a model can never change a number or a time in a message sent to parents.
 
 ## Challenges
 
 - An early wet-bulb approximation overshot at 40 °C. A test caught it and we replaced it with an exact psychrometric solver.
-- Outdoor WBGT needs solar radiation and wind. Our sun adjustment (up to +3 °C, damped by wind) is our own heuristic, not from a paper, so outdoor figures are labelled estimates.
+- Outdoor WBGT needs solar radiation and wind. We first used our own sun heuristic, then ported the Liljegren (2008) model to TypeScript and checked it against the ECMWF thermofeel reference within 0.05 °C. The one gap: forecast radiation is hourly and the direct-beam share is derived, so outdoor figures are labelled modelled, not measured.
 - Making translations safe: templates keep numbers out of the translator's hands.
 
 ## Honest limits
@@ -54,7 +54,7 @@ Claude (Anthropic) via Claude Code wrote most of the code under our direction, i
 
 ## What's next
 
-Liljegren WBGT, more country rule packs (Philippines, Kenya), a Telegram/WhatsApp bot and SMS for schools without smartphones, importing real school locations, and native-speaker review of every translation.
+more country rule packs (Philippines, Kenya), a Telegram/WhatsApp bot and SMS for schools without smartphones, importing real school locations, and native-speaker review of every translation.
 
 Data: weather and air quality by Open-Meteo.com (CC BY 4.0). Map tiles (c) OpenStreetMap contributors.
 

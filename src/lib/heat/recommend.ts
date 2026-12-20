@@ -63,7 +63,7 @@ function worstHour(
 }
 
 const LABEL: Record<Driver["kind"], string> = {
-  wbgt: "Estimated outdoor WBGT",
+  wbgt: "Modelled outdoor WBGT",
   heat_index: "Heat index",
   aqi: "Air quality index",
 };

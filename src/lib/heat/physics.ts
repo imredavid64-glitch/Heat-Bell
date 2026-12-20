@@ -65,13 +65,13 @@ export function wbgtShadeC(tempC: number, rh: number): number {
   return 0.7 * wetBulbC(tempC, rh) + 0.3 * tempC;
 }
 
-/** Judgement constants for the sun adjustment. NOT from a paper; replace with Liljegren. */
+/** Judgement constants for the FALLBACK sun adjustment. NOT from a paper; used only when Liljegren cannot run. */
 export const SUN_MAX_C = 3.0; // WBGT rise in full midday sun in calm air
 export const SUN_FULL_WM2 = 1000;
 export const SUN_WIND_DAMPING = 0.15; // per m/s above 1 m/s
 
 /**
- * Outdoor-in-sun WBGT estimate = shade WBGT + a heuristic solar term that grows with
+ * FALLBACK outdoor-in-sun WBGT estimate (the main path is liljegren.ts) = shade WBGT + a heuristic solar term that grows with
  * shortwave radiation and shrinks with wind. This is an ESTIMATE; the UI must say so.
  */
 export function wbgtSunC(tempC: number, rh: number, solarWm2: number, windMs: number): number {

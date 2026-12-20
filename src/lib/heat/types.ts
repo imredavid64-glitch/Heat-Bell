@@ -9,7 +9,11 @@ export interface HourlyPoint {
   tempC: number;
   rh: number; // %
   windMs: number; // 10 m wind, m/s
-  solarWm2: number; // shortwave radiation, W/m2
+  solarWm2: number; // shortwave radiation, W/m2 (mean of the preceding hour)
+  /** cos(solar zenith) at the middle of the hour; present when the location is known. */
+  cosZenith?: number;
+  /** Direct-beam share of the shortwave radiation, 0 to 0.9. */
+  directFraction?: number;
   aqi?: number | null; // US AQI
 }
 

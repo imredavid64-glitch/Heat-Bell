@@ -64,7 +64,7 @@ export function Timeline({ hours, school }: { hours: HourAssessment[]; school: S
         ))}
       </svg>
       <p className="muted" style={{ fontSize: ".8rem", margin: ".25rem 0 0" }}>
-        Bar height is estimated outdoor WBGT in the sun (15–42 °C). Number above a bar is the risk level (1 moderate, 2 high, 3 severe, 4 extreme).
+        Bar height is modelled outdoor WBGT in the sun (15–42 °C). Number above a bar is the risk level (1 moderate, 2 high, 3 severe, 4 extreme).
       </p>
     </div>
   );
