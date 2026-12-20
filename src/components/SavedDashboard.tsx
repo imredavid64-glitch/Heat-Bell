@@ -3,18 +3,42 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { LevelPill, cap } from "@/components/LevelPill";
+import { useOnline } from "@/components/PwaSupport";
 import { useToast } from "@/components/Toast";
 import { LANGS, LANG_NAMES, isLang } from "@/lib/i18n/alerts";
 import { LEVEL_NAMES } from "@/lib/heat/types";
+import { coversToday, formatAge, isStale, parseSnapshot, snapshotKey } from "@/lib/offline";
 import { outlook, summarizeFleet, weekdayShort } from "@/lib/outlook";
 import { apiQuery, pageHref, type SavedSchool } from "@/lib/schoolSpec";
-import { notifiedKey, readFlag, useHydrated, usePrefs, useSaved, writeFlag } from "@/lib/store";
+import { notifiedKey, readFlag, readText, useHydrated, usePrefs, useSaved, writeFlag, writeText } from "@/lib/store";
 
 interface DayLite {
   date: string;
   plan: { peakLevel: number; headline: string };
 }
-type State = { status: "loading" } | { status: "error" } | { status: "ok"; days: DayLite[] };
+/** "cached" means the network failed and this is the copy saved on this device, taken at `at`. */
+type State = { status: "loading" } | { status: "error" } | { status: "ok"; days: DayLite[]; at: number; cached: boolean };
+
+const isDay = (d: unknown): d is DayLite => {
+  if (!d || typeof d !== "object") return false;
+  const { date, plan } = d as { date?: unknown; plan?: { peakLevel?: unknown; headline?: unknown } };
+  return typeof date === "string" && !!plan && typeof plan.peakLevel === "number" && plan.peakLevel >= 0 && plan.peakLevel <= 4 && typeof plan.headline === "string";
+};
+
+function loadSnapshot(id: string) {
+  const raw = readText(snapshotKey(id));
+  if (!raw) return null;
+  try {
+    return parseSnapshot(JSON.parse(raw), Date.now(), isDay);
+  } catch {
+    return null;
+  }
+}
+
+const localDate = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+};
 
 /** Every saved school with today's level, worst first. Data is fetched per school; the list itself lives in this browser. */
 export function SavedDashboard() {
@@ -24,22 +48,50 @@ export function SavedDashboard() {
   const [toast, show] = useToast();
   const [states, setStates] = useState<Record<string, State>>({});
   const requested = useRef(new Set<string>());
+  const online = useOnline();
+  const [now, setNow] = useState(() => Date.now());
+  const [tick, setTick] = useState(0);
   const fileRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     for (const s of saved) {
       if (requested.current.has(s.id)) continue;
       requested.current.add(s.id);
-      setStates((m) => ({ ...m, [s.id]: { status: "loading" } }));
+      // Keep showing a saved copy while a refresh is under way, so the card never blanks out.
+      setStates((m) => (m[s.id]?.status === "ok" ? m : { ...m, [s.id]: { status: "loading" } }));
       fetch(`/api/forecast?${apiQuery(s)}`)
         .then((r) => (r.ok ? r.json() : Promise.reject(new Error("bad status"))))
-        .then((j: { days: DayLite[] }) => setStates((m) => ({ ...m, [s.id]: { status: "ok", days: j.days } })))
+        .then((j: { days: DayLite[] }) => {
+          if (!Array.isArray(j.days) || !j.days.every(isDay)) throw new Error("bad body");
+          const at = Date.now();
+          writeText(snapshotKey(s.id), JSON.stringify({ at, days: j.days }));
+          setStates((m) => ({ ...m, [s.id]: { status: "ok", days: j.days, at, cached: false } }));
+        })
         .catch(() => {
           requested.current.delete(s.id);
-          setStates((m) => ({ ...m, [s.id]: { status: "error" } }));
+          const snap = loadSnapshot(s.id);
+          setStates((m) => (snap ? { ...m, [s.id]: { status: "ok", days: snap.days, at: snap.at, cached: true } } : { ...m, [s.id]: { status: "error" } }));
         });
     }
-  }, [saved]);
+  }, [saved, tick]);
+
+  // Back online: refetch anything that is showing a saved copy or an error.
+  useEffect(() => {
+    if (!online) return;
+    let again = false;
+    for (const s of saved) {
+      const st = states[s.id];
+      if (st && (st.status === "error" || (st.status === "ok" && st.cached)) && !requested.current.has(s.id)) again = true;
+    }
+    if (again) setTick((t) => t + 1);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [online]);
+
+  // Keep "updated 12 min ago" honest while the page stays open.
+  useEffect(() => {
+    const id = setInterval(() => setNow(Date.now()), 60_000);
+    return () => clearInterval(id);
+  }, []);
 
   // Browser notification, once per school per day, only while this page is open.
   useEffect(() => {
@@ -48,7 +100,7 @@ export function SavedDashboard() {
     for (const s of saved) {
       const st = states[s.id];
       const today = st?.status === "ok" ? st.days[0] : undefined;
-      if (!today || today.plan.peakLevel < at) continue;
+      if (!today || (st?.status === "ok" && st.cached) || today.plan.peakLevel < at) continue;
       const key = notifiedKey(s.id, today.date);
       if (readFlag(key)) continue;
       writeFlag(key);
@@ -170,6 +222,7 @@ export function SavedDashboard() {
                   </div>
                 </Link>
                 {st?.status === "ok" && <WeekStrip days={st.days} />}
+                {st?.status === "ok" && <Freshness at={st.at} cached={st.cached} now={now} firstDay={st.days[0]?.date} />}
                 <button type="button" className="btn ghost small" style={{ marginTop: ".5rem" }} onClick={() => remove(s.id)} aria-label={`Remove ${s.name}`}>
                   Remove
                 </button>
@@ -233,6 +286,18 @@ export function SavedDashboard() {
       </section>
       {toast}
     </>
+  );
+}
+
+/** When this plan was fetched, and a warning when it is a saved copy that may no longer be right. */
+function Freshness({ at, cached, now, firstDay }: { at: number; cached: boolean; now: number; firstDay?: string }) {
+  const old = isStale(at, now);
+  const wrongDay = cached && firstDay != null && !coversToday(firstDay, localDate());
+  return (
+    <p className={`small ${cached && (old || wrongDay) ? "stale" : "muted"}`} style={{ margin: ".4rem 0 0" }}>
+      {cached ? "Saved copy" : "Updated"} {formatAge(now - at)}
+      {cached && wrongDay ? ". This plan is for an earlier day, reconnect to refresh." : cached && old ? ". May be out of date, reconnect to refresh." : cached ? ". Offline, showing the last forecast." : ""}
+    </p>
   );
 }
 

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { Logo } from "@/components/Logo";
+import { OfflineBanner, ServiceWorkerRegistration } from "@/components/PwaSupport";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import "./globals.css";
 
@@ -9,6 +10,8 @@ export const metadata: Metadata = {
   description:
     "Pick any school in the world. Heat Bell reads the hourly forecast and air quality and tells the school what to change today: move PE earlier, keep recess indoors, shorten the day, or close.",
   applicationName: "Heat Bell",
+  icons: { apple: "/pwa-icon/180" },
+  appleWebApp: { capable: true, title: "Heat Bell", statusBarStyle: "default" },
 };
 
 export const viewport: Viewport = {
@@ -49,6 +52,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <ThemeToggle />
           </div>
         </header>
+        <OfflineBanner />
         <main id="main" className="wrap">
           {children}
         </main>
@@ -66,6 +70,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </p>
           </div>
         </footer>
+        <ServiceWorkerRegistration />
       </body>
     </html>
   );

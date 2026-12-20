@@ -232,6 +232,8 @@ ul.checks li { padding: .35rem 0; }
 ul.checks label { display: flex; gap: .6rem; align-items: start; font-weight: 500; cursor: pointer; }
 ul.checks input { width: 1.2rem; height: 1.2rem; margin-top: .15rem; accent-color: var(--accent); flex: none; padding: 0; }
 ul.checks input:checked + span { color: var(--muted); text-decoration: line-through; }
+.offlinebar { background: var(--fg); color: var(--bg); text-align: center; padding: .45rem 1rem; font-size: .9rem; font-weight: 600; }
+.stale { color: var(--l3, #b91c1c); font-weight: 600; }
 .toast { position: fixed; left: 50%; bottom: 1.25rem; transform: translateX(-50%); background: var(--fg); color: var(--bg); padding: .55rem 1rem; border-radius: 999px; font-weight: 600; z-index: 80; box-shadow: var(--shadow); max-width: calc(100vw - 2rem); }
 .note { background: var(--card2); border: 1px solid var(--line); border-radius: .7rem; padding: .6rem .9rem; font-size: .9rem; }
 .warn { border-color: var(--l2); }

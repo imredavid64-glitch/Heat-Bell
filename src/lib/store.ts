@@ -190,3 +190,7 @@ export function useTheme(): [Theme, (t: Theme) => void] {
 export const notifiedKey = (id: string, date: string) => `hb:notified:${id}:${date}`;
 export const readFlag = (key: string): boolean => read(key) === "1";
 export const writeFlag = (key: string) => write(key, "1");
+
+/** Raw access for the offline forecast copies (one entry per saved school). */
+export const readText = (key: string): string | null => read(key);
+export const writeText = (key: string, value: string | null): boolean => write(key, value);
