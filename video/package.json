@@ -6,14 +6,17 @@
   "scripts": {
     "studio": "remotion studio",
     "capture": "node scripts/capture.mjs",
-    "narrate": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/narrate.ps1 && node scripts/timing.mjs",
-    "render": "remotion render HeatBell out/heat-bell-demo.mp4"
+    "narrate": "node scripts/narrate.mjs",
+    "render": "remotion render HeatBell out/heat-bell-demo.mp4",
+    "narrate:offline": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/narrate.ps1 && node scripts/timing.mjs",
+    "ambient": "node scripts/ambient.mjs"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.550",
     "@remotion/media-utils": "^4.0.550",
     "@remotion/renderer": "^4.0.550",
     "@types/react": "^19.3.4",
+    "msedge-tts": "^2.1.1",
     "puppeteer-core": "^26.3.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
