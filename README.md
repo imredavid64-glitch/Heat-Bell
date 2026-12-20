@@ -22,6 +22,7 @@ Built for Cosmo Hacks 2026 (theme: Tech for Student & Community Life).
 - Actions per outdoor period with a `why` that quotes the numbers.
 - Notices in English, Bengali, Hindi, Spanish, Tagalog and Swahili, from fixed templates (numbers and times are copied, never rewritten).
 - Printable notice for the noticeboard.
+- **Printable week plan** (/week): five days of each school day's outdoor slots, scheduled at their best in-school time, plus a notice to send home in the chosen language.
 - District risk map of the demo schools.
 - Replay of the Bangladesh heatwave of April 2024 from archived data, showing days where the single 42 °C rule stays silent but Heat Bell warns.
 - **Build a school day** (/build): set location, hours, cooling and your own outdoor periods; the result has a shareable link, no account.
@@ -39,7 +40,7 @@ Built for Cosmo Hacks 2026 (theme: Tech for Student & Community Life).
 ```
 npm install
 npm run dev        # http://localhost:3000
-npx vitest run     # 78 tests
+npx vitest run     # 107 tests
 npx tsc --noEmit
 ```
 

@@ -27,7 +27,7 @@ Heat Bell takes any school in the world (search a town, or open one of the demo 
 
 ## How we built it
 
-Next.js 16 (App Router) with React 19 and TypeScript. All the logic lives in a pure, tested core (`src/lib/heat`); the only network code is one Open-Meteo client. The heat index uses the NWS Rothfusz regression, wet-bulb temperature is solved from the psychrometer equation, shade (indoor) WBGT is 0.7 x wet bulb + 0.3 x air temperature, and outdoor WBGT is a TypeScript port of the Liljegren model tested against ECMWF thermofeel. Thresholds are data files with their sources, grouped into country packs. Vitest covers 78 tests, including a replay test on real archived Dhaka weather and air quality. The map is Leaflet on OpenStreetMap tiles. Deployed on Vercel.
+Next.js 16 (App Router) with React 19 and TypeScript. All the logic lives in a pure, tested core (`src/lib/heat`); the only network code is one Open-Meteo client. The heat index uses the NWS Rothfusz regression, wet-bulb temperature is solved from the psychrometer equation, shade (indoor) WBGT is 0.7 x wet bulb + 0.3 x air temperature, and outdoor WBGT is a TypeScript port of the Liljegren model tested against ECMWF thermofeel. Thresholds are data files with their sources, grouped into country packs. Vitest covers 107 tests, including a replay test on real archived Dhaka weather and air quality. The map is Leaflet on OpenStreetMap tiles. Deployed on Vercel.
 
 **Design rule:** no language model is in the runtime path. Advice comes from plain functions and notices from fixed templates, so the same input always gives the same output and a model can never change a number or a time in a message sent to parents.
 
