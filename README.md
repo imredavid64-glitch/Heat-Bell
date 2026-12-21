@@ -48,12 +48,25 @@ Live: https://heat-bell.vercel.app
 
 No API keys needed. Data: Open-Meteo (forecast, archive, air quality, geocoding).
 
+## Tech stack
+
+- **App:** Next.js 16 (App Router), React 19, TypeScript (strict), deployed on Vercel. No database, no accounts; saved schools, logs and checklists live in the browser (localStorage).
+- **Data:** Open-Meteo forecast, archive, air-quality (US AQI) and geocoding APIs, no key. Cached server-side for 30 min (forecast) or 24 h (archive, geocoding).
+- **Physics (pure TypeScript):** NWS Rothfusz heat index, wet bulb solved from the psychrometer equation, shade WBGT = 0.7 Tw + 0.3 Ta, outdoor WBGT by a port of the Liljegren (2008) model (checked against ECMWF thermofeel).
+- **Rules:** thresholds are data files with sources, in a default pack plus country packs.
+- **UI:** Leaflet on OpenStreetMap tiles, a hand-written service worker for offline use (PWA), CSS custom properties for the light/dark fire theme, fixed i18n templates in 6 languages.
+- **Tests:** Vitest (107), including a replay of the April 2024 Dhaka heatwave from archived data.
+- **Demo video (`video/`):** Remotion 4 (React) rendering, Puppeteer screenshots of the live app, Microsoft Edge neural TTS via `msedge-tts` for narration and word timings, generated audio.
+- **AI assistance:** Claude Code, under the team's direction; see `AI_USE.md`.
+
 ## Layout
 
 - `src/lib/heat/`: pure, tested core (physics, risk levels, recommendations, rule packs with sourced thresholds).
 - `src/lib/data/openmeteo.ts`: the only network code.
 - `src/lib/i18n/alerts.ts`: template-based notices.
 - `src/app/`: Next.js App Router pages.
+- `public/sw.js`: offline service worker.
+- `video/`: the demo video as code (`npm run capture`, `narrate`, `ambient`, `render`).
 - `tests/`: Vitest, including a replay test on real archived Dhaka data.
 
 ## Design rules
@@ -74,4 +87,6 @@ No API keys needed. Data: Open-Meteo (forecast, archive, air quality, geocoding)
 ## Credits
 
 Weather and air quality by [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0, non-commercial). Map tiles © OpenStreetMap contributors.
+Libraries: Next.js, React, Leaflet, Vitest, Remotion, Puppeteer, msedge-tts (all open source). Physics references: NWS heat index, Liljegren et al. 2008, ECMWF thermofeel (used only to check our port).
+All work was done during the Cosmo Hacks 2026 window; there is no prior work.
 See `AI_USE.md` for how AI was used.

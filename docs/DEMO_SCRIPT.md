@@ -4,7 +4,7 @@
 
 Re-render: `cd video && npm i && npm run capture && npm run narrate && npm run render` (output `video/out/heat-bell-demo.mp4`).
 
-**The division is no longer spoken.** The narration opens straight on "This is Heat Bell." and the division shows only as an on-screen badge (`division` in `video/src/script.json`). The event rules say the first thing said must be the division, so state it in the video description and the Devpost text, or record one line over the start of the MP4. Prefer your own voice? Record over the MP4 using the table below.
+**WARNING: the division is currently not spoken.** The narration opens on "This is Heat Bell." and the division shows only as an on-screen badge. The official home page (cosmohacks.com) says: "State your division at the start of your demo video. Projects that omit this are ineligible for prizes." Add one short spoken line at the very start before submitting (e.g. "Hi, this is Heat Bell, our Middle and High School entry."), by editing the intro narration in `video/src/script.json` and re-running narrate and render, or by recording over the MP4.
 
 | Time | Screen | Say |
 |---|---|---|

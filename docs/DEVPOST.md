@@ -31,7 +31,22 @@ Heat Bell takes any school in the world (search a town, or open one of the demo 
 
 ## How we built it
 
-Next.js 16 (App Router) with React 19 and TypeScript. All the logic lives in a pure, tested core (`src/lib/heat`); the only network code is one Open-Meteo client. The heat index uses the NWS Rothfusz regression, wet-bulb temperature is solved from the psychrometer equation, shade (indoor) WBGT is 0.7 x wet bulb + 0.3 x air temperature, and outdoor WBGT is a TypeScript port of the Liljegren model tested against ECMWF thermofeel. Thresholds are data files with their sources, grouped into country packs. Vitest covers 107 tests, including a replay test on real archived Dhaka weather and air quality. The map is Leaflet on OpenStreetMap tiles. Deployed on Vercel.
+**Stack:** Next.js 16 (App Router, server components) with React 19 and TypeScript (strict), deployed on Vercel. No database and no accounts: everything a user saves lives in their own browser.
+
+**Architecture, in four layers:**
+
+1. **Data (one file):** `src/lib/data/openmeteo.ts` is the only network code. It calls Open-Meteo for the hourly forecast, the historical archive (for the Dhaka replay), air quality (US AQI) and place search. Next.js caches responses for 30 minutes (forecast, air quality) or 24 hours (archive, geocoding). If the air-quality call fails, the school page still renders with heat only.
+2. **Heat core (pure functions, `src/lib/heat`):**
+   - heat index: NWS Rothfusz regression with the NWS low- and high-humidity adjustments;
+   - wet-bulb temperature: solved numerically from the psychrometer equation, not a curve fit;
+   - shade (indoor) WBGT: 0.7 x wet bulb + 0.3 x air temperature;
+   - outdoor WBGT: a TypeScript port of the Liljegren (2008) model (`liljegren.ts`, `solar.ts`) that needs solar position, radiation and wind. Forecast radiation is hourly and the direct-beam share is derived (Erbs et al.), so outdoor values are labelled modelled, not measured.
+3. **Rules and advice:** thresholds are data, not code (`src/lib/heat/rules`): a default pack of WBGT school bands, heat-index bands and AQI bands, plus a Bangladesh pack that adds the 42 C district trigger as a reference. Each threshold carries its source. `recommend.ts` turns hourly levels plus a school timetable (outdoor periods, cooling, hours) into actions, each with a *why* string that quotes the numbers. The what-if slider and the week planner call the same functions, so they cannot disagree with the day view.
+4. **Interface:** fixed-template notices in six languages (`src/lib/i18n/alerts.ts`: English, Bengali, Hindi, Spanish, Tagalog, Swahili), a printable notice and week plan, a Leaflet district map on OpenStreetMap tiles, a JSON endpoint (`/api/forecast`), a light/dark/system fire theme, and an installable PWA. A small hand-written service worker caches pages and the last forecast per school, so the app still opens with no signal, clearly marked as saved data.
+
+**Quality:** Vitest, 107 tests: physics against reference values, the Liljegren port against golden values from ECMWF thermofeel (within 0.05 C), risk bands, recommendations, templates (numbers must survive translation unchanged), week plan, what-if, offline logic, and a replay test on real archived Dhaka weather and air quality that asserts the claims the replay page makes. `tsc --noEmit` is clean, and every push to `main` is built and deployed by Vercel.
+
+**Demo video toolchain:** the video is code too. Remotion (React) renders 1080p frames from Puppeteer screenshots of the live app; Microsoft Edge neural text-to-speech (`msedge-tts`) makes the narration and the word timings that drive subtitles and highlights; the ambient pad, chimes and whooshes are generated as WAV files by a script. Source is in `video/`.
 
 **Design rule:** no language model is in the runtime path. Advice comes from plain functions and notices from fixed templates, so the same input always gives the same output and a model can never change a number or a time in a message sent to parents.
 
@@ -62,9 +77,13 @@ more country rule packs (Philippines, Kenya), a Telegram/WhatsApp bot and SMS fo
 
 Data: weather and air quality by Open-Meteo.com (CC BY 4.0). Map tiles (c) OpenStreetMap contributors.
 
+## Team and division
+
+Division: Middle and High School. Team members: (fill in names before submitting). All work was done during the build window (first commit Dec 20 2026); there is no prior work.
+
 ## Built with (tags)
 
-Next.js, React, TypeScript, Vercel, Open-Meteo, Leaflet, OpenStreetMap, Vitest, Node.js, Claude Code
+Next.js, React, TypeScript, Node.js, Vercel, Open-Meteo, Leaflet, OpenStreetMap, Vitest, Service Worker (PWA), Remotion, Puppeteer, Claude Code
 
 ## Try it out links
 
@@ -73,4 +92,4 @@ Next.js, React, TypeScript, Vercel, Open-Meteo, Leaflet, OpenStreetMap, Vitest, 
 
 ## Video demo (2 to 3 minutes)
 
-Rendered: `video/out/heat-bell-demo.mp4` (2:18, 1080p, Edge neural voice). The division is shown on screen, not spoken, so put "Middle and High School division" in the video description. Upload it to YouTube or Vimeo and paste the link here and on Devpost. Rebuild with `cd video && npm run narrate && npm run ambient && npm run render`. See `docs/DEMO_SCRIPT.md`.
+Rendered: `video/out/heat-bell-demo.mp4` (2:18, 1080p, Edge neural voice). STATE THE DIVISION AT THE START OF THE VIDEO (official rule: omitting it makes the entry ineligible for prizes); also put "Middle and High School division" in the video description. Upload it to YouTube or Vimeo and paste the link here and on Devpost. Rebuild with `cd video && npm run narrate && npm run ambient && npm run render`. See `docs/DEMO_SCRIPT.md`.
