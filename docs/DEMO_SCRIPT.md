@@ -4,11 +4,11 @@
 
 Re-render: `cd video && npm i && npm run capture && npm run narrate && npm run render` (output `video/out/heat-bell-demo.mp4`).
 
-**Set `division` in `video/src/script.json` first**: the intro narration and an on-screen badge both open with it, which the event requires or the entry is prize-ineligible. Prefer your own voice? Record over the MP4 using the table below.
+**The division is no longer spoken.** The narration opens straight on "This is Heat Bell." and the division shows only as an on-screen badge (`division` in `video/src/script.json`). The event rules say the first thing said must be the division, so state it in the video description and the Devpost text, or record one line over the start of the MP4. Prefer your own voice? Record over the MP4 using the table below.
 
 | Time | Screen | Say |
 |---|---|---|
-| 0:00 | Home page | "We are entering the [your division] division of Cosmo Hacks 2026. This is Heat Bell." (Middle and High School, or College and University; set in `script.json`) |
+| 0:00 | Home page | "This is Heat Bell." (division badge on screen) |
 | 0:10 | Replay page, summary table | "In April 2024 Bangladesh closed every school, about 33 million students, on one rule: 42 degrees. On our archived data that rule never fired. But all five days were High risk." |
 | 0:35 | Replay, focus day (29 April) | "Heat Bell computes heat index and wet-bulb globe temperature hour by hour, so it sees humid, sunny days that a single temperature misses." |
 | 0:55 | Search: type a town, open it | "Any town in the world works. It reads the forecast and air quality and assumes a normal school day, shown on the page." |

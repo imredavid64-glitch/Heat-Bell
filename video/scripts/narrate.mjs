@@ -7,8 +7,8 @@ import { join } from "node:path";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const script = JSON.parse(readFileSync(join(root, "src", "script.json"), "utf8"));
-const VOICES = [process.env.HB_VOICE, "en-US-AndrewNeural", "en-US-AvaNeural", "en-US-AriaNeural"].filter(Boolean);
-const RATE = process.env.HB_RATE || "-3%";
+const VOICES = [process.env.HB_VOICE, "en-US-AndrewMultilingualNeural", "en-US-BrianMultilingualNeural", "en-US-AndrewNeural", "en-US-AvaNeural"].filter(Boolean);
+const RATE = process.env.HB_RATE || "-6%";
 const KBPS = 48;
 
 async function synth(voice, text, dir) {
@@ -47,9 +47,7 @@ for (const f of readdirSync(outDir)) if (/\.mp3$/.test(f)) rmSync(join(outDir, f
 const timing = {};
 let voiceUsed = null;
 for (const scene of script.scenes) {
-  const text = scene.id === "intro"
-    ? `We are entering the ${script.division} division of Cosmo Hacks 2026. ${scene.narration}`
-    : scene.narration;
+  const text = scene.narration;
   let res = null;
   for (const v of voiceUsed ? [voiceUsed] : VOICES) {
     for (let attempt = 0; attempt < 8 && !res; attempt++) {
